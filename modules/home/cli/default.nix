@@ -25,5 +25,6 @@
     wl-clipboard # Obsidian Clipboard warning
     tree-sitter # NVIM tree sitter
     todoist # Todoist cli
+    codecrafters-cli # CodeCrafters CLI for running tests and submitting solutions
   ];
 }
