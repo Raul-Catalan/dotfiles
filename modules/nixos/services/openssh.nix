@@ -16,5 +16,6 @@
   users.users.${username}.openssh.authorizedKeys.keys = [
     # "ssh-ed25519 AAAA...your-key... raul@zeus"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJYC0osKGOtfar4j9I18EFZfEnWt41guMHealR5MqCzF zeus-to-cerberus"
+    "ssh-ed25519 AAAAC3NzaC1lXDI1NTE5AAAAIIQsGAD1yCk237IrL4ySzfiqusc/T20COJfpq/eVCCuu work-ubuntu-to-cerberus"
   ];
 }
