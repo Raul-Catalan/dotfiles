@@ -17,6 +17,7 @@
   wsl = {
     enable = true;
     defaultUser = username;
+    wslConf.interop.appendWindowsPath = false;
   };
 
   # --- Networking ---
