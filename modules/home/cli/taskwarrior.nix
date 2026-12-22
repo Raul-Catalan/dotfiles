@@ -16,6 +16,8 @@
     config = {
       confirmation = false;
 
+      urgency.user.tag.today.coefficient = 15;
+
       context = {
         work = {
           read = "+work";
@@ -32,6 +34,8 @@
       };
 
       uda.taskwarrior-tui.quick-tag.name = "today";
+      uda.taskwarrior-tui.selection.reverse = "yes";
+      color.tag.today = "bold yellow";
     };
   };
 }
