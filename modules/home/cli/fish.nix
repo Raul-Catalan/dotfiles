@@ -11,19 +11,26 @@
       gc = "git commit -m";
     };
     functions = {
-      syncnotes = ''
-        cd ~/notes; or return
+      nsync = ''
+        set -l dir ~/field_notes
 
-        set current_date (date +"%Y-%m-%d %H:%M")
-        git add .
-        git commit -m "Backup: $current_date"
-        if git push
-          echo "✅ Markdown folder synced successfully at $current_date"
-        else
-          echo "❌ Error: Git push failed. Check your network or credentials."
+        git -C $dir add -A
+
+        if not git -C $dir diff --cached --quiet
+          set -l msg "$argv"
+          if test -z "$msg"
+            set -l files (git -C $dir diff --cached --name-only | string join ", ")
+            set msg (date "+%Y-%m-%d %H:%M")": $files"
+          end
+          git -C $dir commit -q -m "$msg"; or return 1
         end
 
-        cd $prev_dir
+        if git -C $dir push -q
+          echo "✅ Notes synced"
+        else
+          echo "❌ Push failed. Check your network or credentials."
+          return 1
+        end
       '';
     };
   };
