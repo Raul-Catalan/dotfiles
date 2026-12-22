@@ -25,7 +25,7 @@
         plugin = continuum;
         extraConfig = ''
           set -g @continuum-restore 'on'
-        ''
+        '';
       }
     ];
 
