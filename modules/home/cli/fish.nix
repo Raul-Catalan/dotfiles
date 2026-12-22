@@ -12,7 +12,7 @@
     };
     functions = {
       nsync = ''
-        set -l dir ~/field_notes
+        set -l dir ~/code/field_notes
 
         git -C $dir add -A
 
